@@ -10,6 +10,7 @@ Estrategia de caché:
 import datetime
 import sqlite3
 import pathlib
+from typing import Optional
 
 import yfinance as yf
 import pandas as pd
@@ -47,7 +48,7 @@ def _table_name(ticker: str) -> str:
     return "t_" + "".join(c if c.isalnum() else "_" for c in ticker)
 
 
-def _last_date(conn: sqlite3.Connection, ticker: str) -> datetime.date | None:
+def _last_date(conn: sqlite3.Connection, ticker: str) -> Optional[datetime.date]:
     """Devuelve la fecha más reciente almacenada, o None si no hay datos."""
     table = _table_name(ticker)
     row = conn.execute(f'SELECT MAX(date) FROM "{table}"').fetchone()
@@ -120,7 +121,7 @@ def fetch_exchange_rate(ticker: str, years: int = 3) -> pd.Series:
             if fetch_start > today:
                 print(f"[data] {ticker}: caché al día ({last}). Sin descargas.")
                 return _load_from_db(conn, ticker, cutoff)
-            print(f"[data] {ticker}: último dato {last}. Descargando {fetch_start} → {today} ...")
+            print(f"[data] {ticker}: ultimo dato {last}. Descargando {fetch_start} -> {today} ...")
 
         # ---- descarga incremental ----
         raw = yf.download(

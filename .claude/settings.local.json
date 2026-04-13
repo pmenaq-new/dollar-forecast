@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(streamlit run:*)",
+      "Bash(python:*)",
+      "Bash(where python:*)",
+      "Bash(powershell.exe -Command \"& ''C:\\\\Users\\\\pablo.mena\\\\PYTHON_ENVS\\\\simulador\\\\Scripts\\\\pip.exe'' install -r ''G:\\\\github-repos\\\\dollar-forecast\\\\requirements.txt''\")",
+      "Bash(\"C:\\\\Users\\\\pablo.mena\\\\PYTHON_ENVS\\\\simulador\\\\Scripts\\\\python.exe\" scheduler.py --now)"
+    ]
+  }
+}
